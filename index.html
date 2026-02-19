@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رهف للسفر و الفنادق</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Cairo', sans-serif;background:#F5F7FA;color:#333;}
+header{background: linear-gradient(90deg,#0B4C8C,#0D6EFD);color:white;padding:15px 30px;display:flex;justify-content:flex-start;align-items:center;position:fixed;width:100%;top:0;z-index:1000;box-shadow:0 4px 8px rgba(0,0,0,0.2);border-bottom-left-radius:10px;border-bottom-right-radius:10px;}
+header h1{margin:0 0 0 20px;font-size:22px;font-weight:700;}
+.menu-btn{font-size:28px;cursor:pointer;color:white;z-index:1100;}
+.sidebar{position:fixed;top:0;right:-280px;width:260px;height:100%;background:#0B4C8C;color:white;transition:0.3s;padding-top:70px;z-index:999;box-shadow:-4px 0 8px rgba(0,0,0,0.3);border-radius:0 10px 10px 0;}
+.sidebar.active{right:0;}
+.sidebar a{display:block;padding:15px 25px;color:white;text-decoration:none;cursor:pointer;font-weight:500;border-bottom:1px solid rgba(255,255,255,0.2);transition:0.3s;}
+.sidebar a:hover{background:#FFC107;color:#0B4C8C;border-radius:6px;}
+section{display:none;padding:120px 20px 40px 20px;max-width:900px;margin:0 auto;}
+section.active{display:block;}
+.card{background:white;padding:20px;margin:20px 0;border-radius:12px;box-shadow:0 6px 15px rgba(13,110,253,0.2);transition:0.3s;}
+.card:hover{transform:translateY(-4px);}
+.btn{background: linear-gradient(90deg,#0D6EFD,#FFC107);color:white;padding:12px 25px;border:none;border-radius:8px;cursor:pointer;margin:10px 5px 0 5px;font-weight:700;transition:0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.2);text-decoration:none;display:inline-block;}
+.btn:hover{transform:scale(1.05);}
+select,input,textarea{padding:10px;width:100%;margin:10px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;}
+footer{background:#0B4C8C;color:white;text-align:center;padding:20px;margin-top:40px;border-radius:12px 12px 0 0;box-shadow:0 -4px 8px rgba(0,0,0,0.2);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="menu-btn" onclick="toggleMenu()">⋮</div>
+  <h1>رهف للسفر و الفنادق</h1>
+</header>
+
+<div class="sidebar" id="sidebar">
+  <a onclick="showPage('home')">الرئيسية</a>
+  <a onclick="showPage('tickets')">حجز التذاكر</a>
+  <a onclick="showPage('contracts')">عقود العمل</a>
+  <a onclick="showPage('about')">من نحن</a>
+  <a onclick="showPage('privacy')">سياسة الخصوصية</a>
+  <a onclick="showPage('terms')">شروط الخدمة</a>
+  <a onclick="showPage('contact')">تواصل معنا</a>
+  <a onclick="showPage('suggestions')">صندوق الاقتراحات</a>
+  <a onclick="showPage('login')">تسجيل الدخول</a>
+</div>
+
+<section id="home" class="active">
+<h2>رهف للسفر و الفنادق</h2>
+<p>تذاكر سفر من و الى جميع انحاء العالم/عقودات عمل في الدول العربية/حجز فنادق في كل العالم</p>
+<a class="btn" onclick="showPage('tickets')">احجز تذكرتك</a>
+<a class="btn" onclick="showPage('contracts')">تصفح العقود</a>
+</section>
+
+<section id="tickets">
+<h2>حجز تذاكر السفر</h2>
+<div class="card">
+<p>للاستفسار عن الأسعار والتفاصيل:</p>
+<a class="btn" href="https://wa.me/249XXXXXXXXX" target="_blank">تواصل عبر واتساب</a>
+</div>
+</section>
+
+<section id="contracts">
+<h2>اختر الدولة</h2>
+<select onchange="showCountry(this.value)">
+<option value="">اختر الدولة</option>
+<option value="ksa">السعودية</option>
+<option value="uae">الإمارات</option>
+<option value="qatar">قطر</option>
+</select>
+<div id="countryContent"></div>
+</section>
+
+<section id="about">
+<h2>من نحن</h2>
+<p>شركة رهف للسفر والسياحة تقدم أفضل خدمات حجز التذاكر وعقود العمل بكل احترافية.</p>
+</section>
+
+<section id="privacy">
+<h2>سياسة الخصوصية</h2>
+<p>نلتزم بحماية بيانات العملاء وعدم مشاركتها مع أي جهة خارجية.</p>
+</section>
+
+<section id="terms">
+<h2>شروط الخدمة</h2>
+<p>جميع العقود تخضع لشروط الدولة المستقبلة ويتم مراجعتها قبل الإرسال.</p>
+</section>
+
+<section id="contact">
+<h2>تواصل معنا</h2>
+<a class="btn" href="mailto:your@email.com">راسلنا عبر البريد</a>
+</section>
+
+<section id="suggestions">
+<h2>صندوق الاقتراحات</h2>
+<textarea placeholder="اكتب اقتراحك"></textarea><br>
+<button class="btn">إرسال</button>
+</section>
+
+<section id="login">
+<h2>تسجيل الدخول</h2>
+<form onsubmit="alert('تم تسجيل الدخول'); return false;">
+<input type="text" placeholder="اسم المستخدم" required>
+<input type="password" placeholder="كلمة المرور" required>
+<button class="btn" type="submit">تسجيل الدخول</button>
+</form>
+</section>
+
+<footer>
+© 2024 رهف للسفر والسياحة
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("active");}
+function showPage(id){
+document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+toggleMenu();
+}
+function showCountry(country){
+let content=document.getElementById("countryContent");
+content.innerHTML="";
+if(!country) return;
+let contracts={
+"ksa":[{name:"سائق خاص",salary:"2500 ريال",code:"KSA-101"}],
+"uae":[{name:"فني كهرباء",salary:"4000 درهم",code:"UAE-201"}],
+"qatar":[{name:"مهندس مدني",salary:"5000 ريال",code:"QAT-301"}]
+};
+contracts[country]?.forEach(c=>{
+content.innerHTML+=`<div class="card"><h3>${c.name}</h3><p>الراتب: ${c.salary}</p><p>كود العقد: ${c.code}</p></div>`;
+});
+}
+</script>
+
+</body>
+</html>
